@@ -126,6 +126,12 @@ p, li, dd, dt { text-wrap: pretty; }
 .button:active { transform: scale(0.96); }
 .button:disabled { opacity: 0.55; cursor: progress; }
 .button--ghost { background: var(--blue); color: #fff; }
+.button--light { background: #f4f4f0; color: #1c1d21; }
+.button--line { background: rgba(28, 29, 33, 0.55); color: #f4f4f0; box-shadow: inset 0 0 0 1.5px rgba(244, 244, 240, 0.5); }
+@media (hover: hover) and (pointer: fine) {
+  .button--light:hover { background: #fff; }
+  .button--line:hover { box-shadow: inset 0 0 0 1.5px #f4f4f0; }
+}
 
 /* ---------- fixed bar and menu ---------- */
 .bar {
@@ -204,9 +210,10 @@ p, li, dd, dt { text-wrap: pretty; }
   writing-mode: vertical-rl;
   font-size: 0.6875rem; letter-spacing: 0.1em;
   color: #f4f4f0;
-  mix-blend-mode: difference;
+  transition: color var(--t-ui) ease;
   pointer-events: none;
 }
+[data-side-ink] .side-note { color: #131313; }
 
 /* ---------- hero ---------- */
 .hero {
@@ -232,6 +239,8 @@ p, li, dd, dt { text-wrap: pretty; }
   font-weight: 500;
   line-height: 1.3;
 }
+
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
 
 /* ---------- about ---------- */
 .intro {
@@ -521,7 +530,7 @@ p, li, dd, dt { text-wrap: pretty; }
 
 /* ---------- education ---------- */
 .names { padding: var(--section-y) var(--margin); }
-.names-sub { margin-top: 24px; font-size: var(--step-lead); }
+.names-sub { margin-top: clamp(24px, 4.6vw, 84px); font-size: var(--step-lead); }
 .names-cols {
   margin-top: 56px;
   display: grid;
@@ -584,7 +593,7 @@ p, li, dd, dt { text-wrap: pretty; }
   }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
   .js .giant[data-reveal] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1000ms var(--ease-in-out); }
-  .js .giant[data-reveal].is-in { clip-path: inset(-2% -1% -4% -1%); }
+  .js .giant[data-reveal].is-in { clip-path: inset(-30% -1% -20% -1%); }
   .js .portrait[data-reveal] { opacity: 1; transform: none; clip-path: inset(100% 0 0 0 round 28px); transition: clip-path 1100ms var(--ease-in-out); }
   .js .portrait[data-reveal].is-in { clip-path: inset(0 0 0 0 round 28px); }
   .js .slip .slip-row, .js .slip .slip-group, .js .slip .slip-total {

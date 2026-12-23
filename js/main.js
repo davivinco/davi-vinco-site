@@ -29,6 +29,8 @@
 
     "alt.portrait": "Davi Vinco in a black shirt with his arms crossed, in front of a window with city buildings at dusk",
 
+    "hero.work": "See projects",
+    "hero.talk": "Get in touch",
     "hero.line": "Senior Solutions Architect at SaveinCloud: cloud, AI, edge and security for enterprises.",
 
     "about.p1": "I design architectures that have to hold up under real pressure: global traffic, attacks, traffic spikes and business deadlines.",
@@ -291,6 +293,13 @@
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute("content", meta.desc);
+    // one file serves "/" and "/en", so the canonical address follows the language
+    let canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) {
+      canon = document.head.appendChild(document.createElement("link"));
+      canon.rel = "canonical";
+    }
+    canon.href = "https://davi.vinco.dev.br/" + (lang === "en" ? "en" : "");
     if (langBtn) langBtn.setAttribute("lang", lang === "en" ? "pt-BR" : "en");
 
     try { localStorage.setItem("lang", lang); } catch (_) {}
@@ -334,6 +343,8 @@
     const light = under && under.dataset.ground === "paper";
     if (light) document.documentElement.dataset.bar = "ink";
     else delete document.documentElement.dataset.bar;
+    const side = chapters.find((c) => c.getBoundingClientRect().bottom > window.innerHeight - 80);
+    document.documentElement.toggleAttribute("data-side-ink", !!side && side.dataset.ground === "paper");
     document.documentElement.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.5);
   }
   window.addEventListener("scroll", barInk, { passive: true });
