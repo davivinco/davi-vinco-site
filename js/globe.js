@@ -107,6 +107,25 @@ function start() {
     new THREE.MeshBasicMaterial({ color: 0x26272c })
   ));
 
+  /* ---------- atmosphere: a thin blue light on the rim ---------- */
+  globe.add(new THREE.Mesh(
+    new THREE.SphereGeometry(R * 0.994, 64, 48),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying float vRim;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vRim = 1.0 - max(dot(normalize(normalMatrix * normal), normalize(-mv.xyz)), 0.0);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        varying float vRim;
+        void main() { gl_FragColor = vec4(0.23, 0.45, 1.0, pow(vRim, 3.2) * 0.75); }`,
+    })
+  ));
+
   /* ---------- land dots: Fibonacci lattice, land only, no Antarctica ---------- */
   const N = 30000, golden = 137.50776405;
   const pos = [];
